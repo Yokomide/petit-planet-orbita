@@ -311,7 +311,7 @@ function warning(){$('warn').textContent='Хранилище недоступн�
 function save(){try{localStorage.petitPlanetOrbita1=JSON.stringify(S)}catch{warning()}}
 function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2400)}
 const day=()=>new Date().toLocaleDateString('ru-RU'),btn=(s,action,c='chip')=>'<button class="'+c+'" onclick="'+action+'">'+s+'</button>',go=(i,s,c)=>btn(s,'page('+i+')',c),link=(i,s='Источник')=>'<a target="_blank" rel="noopener" href="'+links[i]+'">'+s+' ↗</a>',card=s=>'<div class="card">'+s+'</div>',row=s=>'<div class="row">'+s+'</div>',hint=s=>'<div class="sub">'+s+'</div>',tag=s=>'<span class="tag">'+s+'</span>',options=a=>a.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')
-function page(i){if(modal.open)modal.close();p=i;q=filter=sub='';sort=only=false;render();window.scrollTo(0,0)}
+function page(i){if(modal.open)modal.close();p=i;q=filter=sub='';sort=only=false;render();if(i===7)refreshPromos();window.scrollTo(0,0)}
 function render(){
 $('head').innerHTML=(p?go(p===11?5:p===12?10:0,icon(4),'back'):'<span style="color:#278777">'+icon(8)+'</span>')+'<b>'+titles[p]+'</b>'+go(p===9?0:9,icon(p===9?0:3),'info')
 $('head').querySelectorAll('button').forEach(b=>b.ariaLabel=b.className==='info'&&p!==9?'Справка':'Главная')
@@ -322,11 +322,11 @@ if(p===5)return cuisine()
 if(p===11)return mixing()
 if(p===12)return breeder()
 
-if(p===9){$('main').innerHTML=card('<h3>Орбита · 19.12.2026</h3><p>Неофициальный справочник. Нет доступа к игре и аккаунту. Отметки хранятся в этом браузере для этого сайта. При очистке данных браузера отметки могут пропасть.</p><p>База неполная. Русские названия ориентировочные, сверяй их с английскими. Цены указаны по верхней границе из базы. Если условия не указаны, проверь их в игре.</p>')+card('<h3>Источники</h3><p><a href="https://gameta.gg/petit-planet/ru/recipes/">Gameta · блюда, условия и иконки</a> · <a href="https://gamewith.ai/petitplanet/ru/articles/cooking-guide">Изучение рецептов</a> · <a href="https://petitcatalog.com/dishes">Petit Catalog</a> · <a href="https://askpetitplanet.com/ru/wiki/cooking">Ask Petit Planet</a> · <a href="https://mumu-petitplanet.com/en/cooking/ingredients/">Mumu · категории продуктов</a></p><p><a href="https://petitcatalog.com/guides/neighbor-gifts">Подарки и иконки</a> · <a href="https://askpetitplanet.com/ru/wiki/crops/fertilizer">Удобрения</a> · <a href="https://askpetitplanet.com/wiki/servers-and-planet-visits">UID и визиты</a></p><p><a href="https://www.destructoid.com/all-neighbors-and-how-to-get-them-in-petit-planet/">Острова встреч</a> · <a href="https://petitplanetinfo.wiki/guides/neighbor-activities/">Занятия</a> · <a href="https://mypetitplanet.com/guides/inviting-neighbors/">Таланты</a> · <a href="https://petitwiki.com/neighbors/">Условия приглашения</a> · <a href="https://mobi.gg/en/tips/petit-planet-heyu/">Хэю</a> · <a href="https://petitplanet.wiki/Crops">Dreamcrown</a></p><p>Игровые изображения © HoYoverse. Рыбы, существа, персонажи и блюда — <a href="https://petitplanetdb.com/">Petit Planet DB</a>. Цветы, урожай и блюда — <a href="https://petitcatalog.com/guides/flower-breeding">Petit Catalog</a>.</p>'+['Фермерство','Гибриды цветов','Пляжная охота','Рыбалка','Мутации','Кулинария','Соседи','Промокоды','Petit Planet DB · каталоги, цены, подарки и рецепты'].map((v,i)=>'<p>'+link(i,v)+'</p>').join(''))+card('<b>Как пользоваться</b><p>Открывай сайт в одном браузере, чтобы видеть свои отметки. Для быстрого доступа добавь ссылку на главный экран телефона. Данные не обновляются автоматически.</p>');return}
-let intro={3:row(btn('Все 36 подарков →','giftFilter=String();allGifts()','go'))+'<br>'+peopleIntro(),7:'Телефон в игре → Настройки → Аккаунт → Промокод. Забери награду в PuffPost. Список от 19.12.2026. Сроки показаны по времени телефона. '+link(7,'Проверить обновления'),10:go(12,'Селекционер · план клумб →','go')+'<p>Выбери желаемый цветок и открой схему под парой. Промежуточные оттенки показаны по шагам.</p>'+go(4,'К грядкам')}[p]
+if(p===9){$('main').innerHTML=card('<h3>Орбита · 19.12.2026</h3><p>Неофициальный справочник. Нет доступа к игре и аккаунту. Отметки хранятся в этом браузере для этого сайта. При очистке данных браузера отметки могут пропасть.</p><p>База неполная. Русские названия ориентировочные, сверяй их с английскими. Цены указаны по верхней границе из базы. Если условия не указаны, проверь их в игре.</p>')+card('<h3>Источники</h3><p><a href="https://gameta.gg/petit-planet/ru/recipes/">Gameta · блюда, условия и иконки</a> · <a href="https://gamewith.ai/petitplanet/ru/articles/cooking-guide">Изучение рецептов</a> · <a href="https://petitcatalog.com/dishes">Petit Catalog</a> · <a href="https://askpetitplanet.com/ru/wiki/cooking">Ask Petit Planet</a> · <a href="https://mumu-petitplanet.com/en/cooking/ingredients/">Mumu · категории продуктов</a></p><p><a href="https://petitcatalog.com/guides/neighbor-gifts">Подарки и иконки</a> · <a href="https://askpetitplanet.com/ru/wiki/crops/fertilizer">Удобрения</a> · <a href="https://askpetitplanet.com/wiki/servers-and-planet-visits">UID и визиты</a></p><p><a href="https://www.destructoid.com/all-neighbors-and-how-to-get-them-in-petit-planet/">Острова встреч</a> · <a href="https://petitplanetinfo.wiki/guides/neighbor-activities/">Занятия</a> · <a href="https://mypetitplanet.com/guides/inviting-neighbors/">Таланты</a> · <a href="https://petitwiki.com/neighbors/">Условия приглашения</a> · <a href="https://mobi.gg/en/tips/petit-planet-heyu/">Хэю</a> · <a href="https://petitplanet.wiki/Crops">Dreamcrown</a></p><p>Игровые изображения © HoYoverse. Рыбы, существа, персонажи и блюда — <a href="https://petitplanetdb.com/">Petit Planet DB</a>. Цветы, урожай и блюда — <a href="https://petitcatalog.com/guides/flower-breeding">Petit Catalog</a>.</p>'+['Фермерство','Гибриды цветов','Пляжная охота','Рыбалка','Мутации','Кулинария','Соседи','Промокоды','Petit Planet DB · каталоги, цены, подарки и рецепты'].map((v,i)=>'<p>'+link(i,v)+'</p>').join(''))+card('<b>Как пользоваться</b><p>Открывай сайт в одном браузере, чтобы видеть свои отметки. Для быстрого доступа добавь ссылку на главный экран телефона. Промокоды обновляются автоматически. Остальные разделы обновляются вручную.</p>');return}
+let intro={3:row(btn('Все 36 подарков →','giftFilter=String();allGifts()','go'))+'<br>'+peopleIntro(),7:'<div id="promoStatus">'+promoStatus()+'</div>',10:go(12,'Селекционер · план клумб →','go')+'<p>Выбери желаемый цветок и открой схему под парой. Промежуточные оттенки показаны по шагам.</p>'+go(4,'К грядкам')}[p]
 $('main').innerHTML=(intro?card(intro):'')+(p===8?'<div class="chips">'+go(10,'Все 50 скрещиваний →','go')+'</div>':'')+'<input type="search" aria-label="Поиск" placeholder="'+({1:'Рыба, место или погода',2:'Омар, жук, место…',3:'Имя, остров, талант или подарок',5:'Блюдо или ингредиенты через запятую',10:'Цветок или нужный оттенок'}[p]||'Поиск')+'" oninput="q=this.value;list()"><div id="chips"></div><div id="list"></div>';list()
 }
-const count=n=>Object.keys(S.marks).filter(x=>x.startsWith(n+'-')&&S.marks[x]).length,bar=(a,b)=>'<div class="bar"><div style="width:'+100*a/b+'%"></div></div>'
+const count=n=>n===7?D.codes.filter(a=>S.marks[promoKey(a[0])]).length:Object.keys(S.marks).filter(x=>x.startsWith(n+'-')&&S.marks[x]).length,bar=(a,b)=>'<div class="bar"><div style="width:'+100*a/b+'%"></div></div>'
 const norm=x=>String(x).toLowerCase().replaceAll('ё','е')
 D.food.push(['Fruit Fiesta Donut','Wheat + Premium Fruit','80','Духовка'],['Di San Xian','Potato + Premium Eggplant + Pepper','80','Кастрюля'])
 dishes.push('Фруктовый пончик','Ди сань сянь')
@@ -338,35 +338,35 @@ const titleOf=(n,i)=>({1:ru,2:bugs,3:names,5:dishes}[n]||[])[i]||''
 D.fl.forEach(a=>{if(a[0]==='Фиалка')a[0]='Фиолетовая фиалка'})
 let cached={}
 for(let [n,arr] of Object.entries(data))cached[n]=arr.map((a,i)=>{let r=a.join(' ');return norm(r+' '+tr(r)+' '+titleOf(n,i)+' '+a.map(x=>tr(String(x))).join(' '))})
-function mark(i){let k=p+'-'+i;S.marks[k]=!S.marks[k];save();if(modal.open)modal.close();list()}
+function mark(i){let k=markKey(i);S.marks[k]=!S.marks[k];save();if(modal.open)modal.close();list()}
 function gift(i){S.gifts[i]=S.gifts[i]===day()?'':day();save();if(modal.open)modal.close();list()}
 function list(){
-let arr=data[p],fs={1:['Река','Озеро','Море','Водопад','Остров'],2:['Суша','Берег'],3:['H83','T31','H84','Старт','Сюжет','Бета','Без подарка'],5:['Кастрюля','Духовка','Блендер'],7:['В срок','Без даты'],8:[...new Set(tips.map(a=>a[0]))]}[p]||[]
-let chips=(opts,key,v)=>'<div class="chips">'+['',...opts].map((x,i)=>btn(x||'Все',key+'=\''+x+'\';list()','chip '+(v===x?'active':''))).join('')+'</div>'
+let arr=data[p],fs={1:['Река','Озеро','Море','Водопад','Остров'],2:['Суша','Берег'],3:['H83','T31','H84','Старт','Сюжет','Бета','Без подарка'],5:['Кастрюля','Духовка','Блендер'],7:['В срок','Без даты','Истекли'],8:[...new Set(tips.map(a=>a[0]))]}[p]||[]
+let chips=(opts,key,v)=>'<div class="chips">'+['',...opts].map((x,i)=>btn(x||(p===7?'Текущие':'Все'),key+'=\''+x+'\';list()','chip '+(v===x?'active':''))).join('')+'</div>'
 $('chips').innerHTML=(fs.length?chips(fs,'filter',filter):'')+(p<3?chips(['Днём','Ночью'],'sub',sub):'')+'<div class="chips">'+btn(({1:'Не пойманы',2:'Не собраны',3:'Мои соседи',5:'Не готовил',7:'Не отмечены',8:'Избранное',10:'Не выведены'})[p],'only=!only;list()','chip '+(only?'active':''))+(p<3||p===5?btn(p===5?'По силам ↓':'По цене ↓','sort=!sort;list()','chip '+(sort?'active':'')):'')+'</div>'
 let ids=arr.map((_,i)=>i).filter(i=>{
- let a=arr[i],m=S.marks[p+'-'+i]
+ let a=arr[i],m=S.marks[markKey(i)]
  if(only&&((p===3||p===8)?!m:m))return false
  if(p===5&&q.includes(',')){
  let items=norm(q).split(',').map(t=>t.trim()).filter(Boolean),pool=a[1].split(' + ').map(t=>norm(t+' '+tr(t)))
  for(let item of items){let j=pool.findIndex(t=>t.includes(item));if(j<0)return false;pool.splice(j,1)}
 }else if(!norm(q).split(/[, +]+/).every(t=>cached[p][i].includes(t)))return false
  if(sub&&a[2]!=='All Day'&&tr(a[2])!==sub)return false
- if(!filter)return true
- return p===1?norm(tr(a[1])).includes(norm(filter)):p===2?(filter==='Суша')===(i<68):p===3?(filter==='Без подарка'?i<10&&S.gifts[i]!==day():profiles[i][0]===filter):p===5?a[3]===filter:p===7?filter==='В срок'?Date.parse(a[2])>Date.now():!a[2]:a[0]===filter
+ if(p===7&&!filter)return !promoExpired(a);if(!filter)return true
+ return p===1?norm(tr(a[1])).includes(norm(filter)):p===2?(filter==='Суша')===(i<68):p===3?(filter==='Без подарка'?i<10&&S.gifts[i]!==day():profiles[i][0]===filter):p===5?a[3]===filter:p===7?filter==='В срок'?Date.parse(a[2])>Date.now():filter==='Истекли'?promoExpired(a):!a[2]:a[0]===filter
 })
 if(sort){let j=p===5?2:4;ids.sort((a,b)=>+arr[b][j]-arr[a][j])}
 if(keys[p])$('chips').innerHTML+='<div class="chips">'+btn('Галерея','if(!gallery)switchView()','chip '+(gallery?'active':''))+btn('Карточки','if(gallery)switchView()','chip '+(!gallery?'active':''))+'</div>'; $('list').innerHTML=hint('Показано '+ids.length+' из '+arr.length+' · '+({3:'Мои',8:'Сохранено',7:'Использовано'}[p]||'Отмечено')+' '+count(p))+bar(count(p),arr.length)+(ids.length&&gallery&&keys[p]?'<div class="gallery '+(p===3?'people':'')+'">'+ids.map(tile).join('')+'</div>':ids.map(i=>entry(arr[i],i)).join('')||card('Совпадений нет. '+go(p,'Сбросить фильтры')))
 }
 
 function entry(a,i){
-let [x,y,z,u,v,w]=a,m=S.marks[p+'-'+i],fav=p===3||p===8,
+let [x,y,z,u,v,w]=a,m=S.marks[markKey(i)],fav=p===3||p===8,
 check='<button aria-label="'+(fav?'В избранное':'Отметить')+'" aria-pressed="'+!!m+'" class="check end '+(m?'done':'')+'" onclick="mark('+i+')">'+(fav?icon(2):m?icon(5):'○')+'</button>'
 let top=row((keys[p]?preview(keys[p][i],titleOf(p,i)||a[2]):'')+'<div><h3>'+titleOf(p,i)+'</h3>'+hint(x)+'</div>'+check)
 if(p<=2)return card(top+'<p>'+tr(y)+'</p>'+hint([z,u,w].filter(Boolean).map(tr).join(' · '))+'<div class="row wrap" style="margin-top:12px">'+(v?tag('до '+v+' Dough'):hint('Цена неизвестна'))+'</div>')
 if(p===3){let given=S.gifts[i]===day();return card(top+hint('День рождения · '+y)+ (z&&i<10?giftSection(i)+hint('Нравится · '+tr(u))+(v?hint('Не любит · '+tr(v)):'')+'<p>'+btn(given?'✓ Сегодня подарено':'Отметить подарок','gift('+i+')',given?'go':'chip')+'</p>':hint(profiles[i][0]==='Бета'?'Подарки из беты не учитываются.':'Сюжетный персонаж. Место для дома не требуется.'))+bio(i))}
 if(p===5)return card(top+'<p>'+tr(y)+'</p>'+row(tag('+'+z+' сил')+hint(u))+'<details><summary class="sub">Состав на английском</summary>'+y+'</details>')
-if(p===7)return card(row('<div><b style="user-select:all">'+x+'</b>'+hint(z?(Date.parse(z)<Date.now()?'Истёк · ':'До ')+new Date(z).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'Срок неизвестен')+'</div>'+check)+'<p>'+tr(y)+'</p>'+btn('Копировать','copyCode('+i+')')+' '+(m?'Использован':''))
+if(p===7)return card(row('<div><b style="user-select:all">'+x+'</b>'+hint(z?(Date.parse(z)<=Date.now()?'Истёк · ':'До ')+new Date(z).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'Срок неизвестен')+'</div>'+check)+'<p>'+esc(tr(y))+'</p>'+btn('Копировать','copyCode('+i+')')+' '+(m?'Использован':''))
 if(p===8)return card(row(preview(tipKeys[i],y)+tag(x)+check)+'<h3>'+y+'</h3>'+(i===1?'<div class="bed">'+['Семя','Удивительный','Семя','Семя','Наливной','Семя'].map(s=>'<span>'+s+'</span>').join('')+'</div>':'')+'<p>'+z+'</p>'+hint(link(u))+(x==='Цветы'?go(10,'Сочетания →'):x==='Ферма'?go(4,'Схемы грядок →'):''))
 return card(row('<div><h3>'+z+'</h3>'+hint('Родители → результат')+'</div>'+check)+flowerRow(a,i)+'<p>'+btn('Схема посадки →','flowerPlan('+i+')','go')+' '+btn('Селекционер','chooseAim('+i+')')+'</p>')
 }
@@ -779,5 +779,64 @@ function plantation(){
 }
 function toggleBloom(){S.marks['10-'+aim]=!S.marks['10-'+aim];save();plantation()}
 
+// Preserve the original index-based marks before the first feed replaces the embedded list.
+const promoKey = code=>'7-code-'+code.toUpperCase()
+const markKey=i=>p===7?promoKey(D.codes[i][0]):p+'-'+i
+D.codes.forEach(([code],i)=>{
+ const old='7-'+i
+ if(old in S.marks){
+   S.marks[promoKey(code)]=S.marks[old]
+   delete S.marks[old]
+ }
+})
+save()
+let promoChecked=0,promoBusy=false,promoFailure=false,promoLastTry=0
+const promoExpired=a=>!!a[2]&&Date.parse(a[2])<=Date.now()
+const promoLive=()=>D.codes.filter(a=>!promoExpired(a)).length
+function promoStatus(){
+ let time=promoChecked?new Date(promoChecked).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'встроенный список от 19.12.2026'
+ return '<div class="row wrap">'+tag('Без истёкших · '+promoLive())+btn(promoBusy?'Загрузка…':'Обновить ↻','refreshPromos(true)','chip end')+'</div><p>'+hint('Проверка источника · '+time)+'</p>'+
+ (promoFailure||Date.now()-promoChecked>43200000&&!promoBusy?hint('Данные могут быть устаревшими. Показан последний доступный список.'):'')+
+ '<details><summary>Как активировать</summary><p>Телефон в игре → Настройки → Аккаунт → Промокод. Забери награду в PuffPost.</p></details><p>'+hint('Сроки по времени устройства. Источник — '+link(7,'Petit Catalog')+'. Проверка каждые 6 часов. Коды без даты могут не работать.')+'</p>'
+}
+function installPromos(obj){
+ const stamp=Date.parse(obj.checked)
+ if(!Number.isFinite(stamp)||!Array.isArray(obj.codes)||!obj.codes.length||obj.codes.length>1000)throw Error('Invalid feed')
+ if(stamp<promoChecked)return
+ const seen=new Set()
+ for(const a of obj.codes){
+   if(!Array.isArray(a)||a.length!==3||!a.every(v=>typeof v==='string')||!/^[a-z0-9_-]{4,48}$/i.test(a[0])||seen.has(a[0].toUpperCase())||!a[1]||a[1].length>350||/[<>]/.test(a[1])||a[2]&&!Number.isFinite(Date.parse(a[2])))throw Error('Invalid promo')
+   seen.add(a[0].toUpperCase())
+ }
+ promoChecked=stamp
+ D.codes=data[7]=obj.codes
+ cached[7]=D.codes.map(a=>norm(a.join(' ')+' '+tr(a[1])))
+}
+function promoPaint(){
+ labels[7]='В списке · '+promoLive()
+ if(!p){let label=document.querySelector('.tile[onclick="page(7)"] small');if(label)label.textContent=labels[7]}
+ if(p===7){$('promoStatus').innerHTML=promoStatus();list()}
+}
+async function refreshPromos(force=false){
+ if(promoBusy||!force&&Date.now()-promoLastTry<900000)return
+ promoBusy=true;promoLastTry=Date.now();promoPaint()
+ let abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),12000)
+ try{
+  const res=await fetch('codes.json?v='+Math.floor(Date.now()/900000),{cache:'no-store',signal:abort.signal})
+  if(!res.ok)throw Error('Feed unavailable')
+  const obj=await res.json()
+  installPromos(obj)
+  promoFailure=false
+  try{localStorage.orbitaPromosV1=JSON.stringify({checked:new Date(promoChecked).toISOString(),codes:D.codes})}catch{}
+  if(force)toast('Список загружен')
+ }catch{promoFailure=true;if(force)toast('Не удалось загрузить список')}
+ finally{clearTimeout(timeout);promoBusy=false;promoPaint()}
+}
+try{installPromos(JSON.parse(localStorage.orbitaPromosV1||'null'))}catch{}
+labels[7]='В списке · '+promoLive()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){promoPaint();refreshPromos()}})
+setInterval(()=>{if(!document.hidden){promoPaint();refreshPromos()}},900000)
 page(0)
+refreshPromos()
+
 </script></html>

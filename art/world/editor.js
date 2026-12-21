@@ -16,7 +16,7 @@ if(!db.plans.length)db.plans.push(template(0))
 let plan,sel,cv,z,dx,dy,ctx,w,h,tool,queue,kit,undo=[],redo=[],images={},category,search,ro,grid=false
 const persist=()=>{try{localStorage.orbitaPlanet=JSON.stringify(db)}catch{toast('Не удалось сохранить планировку')}}
 function gallery(){
- $('main').innerHTML=`<section class="world"><div class="wrow"><h3>На этом устройстве</h3>${btn('＋ Новый','Plan.create(-1)')}</div><div class="wgals">${db.plans.map((a,i)=>`<button onclick="Plan.load(${i})"><canvas width="360" height="270" id="mini${i}"></canvas><b>${esc(a.name)}</b><small>${a.items.length} объектов · изменить</small></button>`).join('')}</div>
+ $('main').innerHTML=`<section class="world"><div class="wrow"><h3>Эскизы · классика</h3>${btn('＋ Новый','Plan.create(-1)')}</div><div class="wgals">${db.plans.map((a,i)=>`<button onclick="Plan.load(${i})"><canvas width="360" height="270" id="mini${i}"></canvas><b>${esc(a.name)}</b><small>${a.items.length} объектов · изменить</small></button>`).join('')}</div>
  <h3>Шаблоны «Орбиты»</h3><div class="wgals">${themes.map(([n],i)=>`<button onclick="Plan.create(${i})"><canvas width="360" height="270" id="demo${i}"></canvas><b>${n}</b><small>Создать копию →</small></button>`).join('')}</div>
  <h3>Чертежи сообщества</h3><p>Игровые снимки из <a href="https://gameta.gg/petit-planet/ru/blueprint-codes/" target="_blank" rel="noopener">Gameta</a>. Открой снимок, чтобы увидеть состав и перейти к коду.</p><div class="wgals">${G.map(([tags],i)=>btn(pic('g'+i)+'<b>'+esc(tags.join(' · ')||'Планировка № '+(i+1))+'</b><small>'+G[i][2].length+' видов предметов</small>','Plan.view('+i+')','')).join('')}</div></section>`
  minis()
@@ -27,7 +27,7 @@ function minis(){
 }
 function view(i){
  let [tags,path,items]=G[i]
- show(`<div class="wplan">${pic('g'+i)}<h3>${esc(tags.join(' · '))}</h3><a href="https://gameta.gg${path}" target="_blank" rel="noopener">Открыть код чертежа на Gameta ↗</a><p>В редактор переносится набор предметов. Расставь их по снимку.</p>${btn('Взять набор в редактор','Plan.kit('+i+')','wprimary')}<div class="wgrid">${items.map(([k,n])=>btn(pic('f'+k)+'<b>× '+n+'</b>'+esc(F[k][0]),`W.item('${k}')`,'witem')).join('')}</div></div>`)
+ show(`<div class="wplan">${pic('g'+i)}<h3>${esc(tags.join(' · '))}</h3><a href="https://gameta.gg${path}" target="_blank" rel="noopener">Открыть код чертежа на Gameta ↗</a><p>В редактор переносится набор предметов. Расставь их по снимку.</p>${btn('Взять набор в редактор','Atlas.kit('+i+')','wprimary')}<div class="wgrid">${items.map(([k,n])=>btn(pic('f'+k)+'<b>× '+n+'</b>'+esc(F[k][0]),`W.item('${k}')`,'witem')).join('')}</div></div>`)
 }
 function scene(g,a,width,height,scale,X,Y,edit){
  g.save();g.fillStyle='#9ddfdc';g.fillRect(0,0,width,height)
@@ -127,13 +127,13 @@ function start(){
  ro=new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;cv.width=w*2;cv.height=h*2;ctx.scale(2,2);fit()});ro.observe(cv)
  gestures();tray();bar();palette();persist()
 }
-function exit(){ro?.disconnect();kit=queue=null;page(15)}
+function exit(){ro?.disconnect();kit=queue=null;Atlas.classic(false);page(15)}
 function menu(){
  show(`<div class="world"><h3>Моя планета</h3><input maxlength="40" id="ename" value="${esc(plan.name)}" onchange="Plan.rename(this.value)"><p>${plan.items.length} объектов · автосохранение на устройстве</p>
  ${b('Сохранить PNG','png()')+b('Создать копию','copy()')+b('Галерея','exit()')+b('Удалить план','remove()')}
  <p>Двигай предмет одним пальцем, карту за свободное место. Сведи два пальца для уменьшения. ⇄ отражает предмет, ▦ включает сетку, ⊞ возвращает общий вид.</p><small>Условная 2D-схема с игровыми иконками. Масштаб, рельеф и размещение приблизительные. Импорт в игру не поддерживается.</small></div>`)
 }
-function load(i){ro?.disconnect();db.index=i;page(16)}
+function load(i){ro?.disconnect();db.index=i;Atlas.classic();page(16)}
 return {start,gallery,view,exit,history,zoom,fit,menu,load,grid(){grid=!grid;draw()},pick(k){queue=k;page(16)},kit(i){kit=G[i][2].map(a=>a[0]);page(16)},cat(v){category=v;palette()},search(v){search=v;palette()},tool(n){tool=n;sel=queue=null;bar();draw()},
  edit(i){change(()=>{if(i<2)sel.s=Math.max(.6,Math.min(7,sel.s+(i?.3:-.3)));if(i===2)sel.m*=-1;if(i===3){sel={...sel,x:sel.x+(sel.x>0?-.8:.8)};plan.items.push(sel)}if(i===4){plan.items.splice(plan.items.indexOf(sel),1);sel=null}})},
  rename(s){plan.name=s.trim()||'Моя планета';persist();bar()},

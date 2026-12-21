@@ -1,6 +1,6 @@
 const W=(()=>{
 const [F,C,G]=worldData,ids=Object.keys(F),url=k=>'art/world/'+k+'.webp',pic=(k,n='')=>`<img loading="lazy" src="${url(k)}" alt="${esc(n)}">`
-const home=()=>`<div class="wlaunch">${[[13,'c41002','Кого ловить','Сейчас · 317'],[16,'f1880','Редактор','Карта · 3D'],[14,'f1585','Мебель','£N объектов'],[15,'g0','Галерея','Планировки']].map(([i,k,n,s])=>go(i,pic(k)+'<b>'+n+'</b><small>'+s.replace('£N',ids.length)+'</small>','wl')).join('')}</div>`
+const home=()=>`<div class="wlaunch">${[[13,'c41002','Кого ловить','Сейчас · 317'],[16,'f1880','Редактор','Карта · 3D'],[14,'f1585','Мебель','£N объектов'],[15,'g0','Галерея','Планировки']].map(([i,k,n,s])=>go(i,pic(k)+'<b>'+n+'</b><small>'+s.replace('£N',ids.length)+'</small>','wl')).join('')}</div><button class="mlaunch" onclick="page(17)">${pic('f1888')}<span><b>Музыкальные плитки</b><small>MIDI и MP3 · слушать и строить</small></span>${pic('f1890')}${pic('f1892')}</button><button class="mlaunch pinsOpen" onclick="Atlas.resources()">${pic('f1963')}<span><b>Карта ресурсов</b><small>Свои метки · сбор по маршруту</small></span>${pic('f50349')}</button>`
 const src={shop:'Магазин',task:'Задание',neighbor:'Соседи',craft:'Крафт',voyage:'Путешествие',call:'Звёздный зов',event:'Событие'},origin=k=>F[k][3].split(' ').map(a=>src[a]).filter(Boolean).join(' · ')
 const spots={'river':'Река','intertidal-zone':'Приливная зона','coastal-waters':'Море',aerial:'В воздухе','tree-trunk':'Стволы деревьев',grassland:'Трава','near-flowers':'У цветов','highland-lake':'Верхнее озеро','lowland-lake':'Нижнее озеро','near-shrubs':'У кустов',ore:'Руда','waterfall-downstream':'Под водопадом','near-crops':'У грядок',cliff:'Скалы'}
 const region={'all-regions':'Все регионы',hexia:'Хэся',taffeh:'Таффе',islets:'Островки','season-of-snowfall-islet-specialty':'Островки сезона снегопада','islet-specialty-from-taffeh-zone-t31':'Островки T31','islet-specialty-from-hexia-zone-h83':'Островки H83'}
@@ -14,7 +14,8 @@ const find=(k,s)=>norm(F[k].slice(0,3).join(' ')).includes(norm(s))
 function open(n){
  mode=n;query='';limit=48;filters={...box}
  if(n===16){$('main').innerHTML='';return Atlas.start()}
- if(n===15)return Atlas.gallery()
+ if(n===15){Atlas.gallery();return Islands.attach()}
+ if(n===17)return Tunes.render()
  $('main').innerHTML=`<section class="world"><div class="wpanel">${n===13?`<div id="wtime"></div><div class="wopts">${sel('server','Сервер',{1:'Европа +1',8:'Азия / TW +8','-5':'Америка −5'})+sel('gal','Галактика',{'':'Обе',hexia:'Хэся',taffeh:'Таффе'})+sel('sea','Сезон',{'':'Не указан',...seasons})+sel('wx','Погода',{'':'Не указана',c:'Ясно',r:'Дождь',s:'Снег'})}</div><small>Укажи сезон и погоду в игре. Время сервера рассчитывается автоматически. Островки событий могут быть закрыты.</small>`:''}
  ${n===13?'<details><summary>Поиск и фильтры</summary>':''}<input type="search"  placeholder="${n===13?'Название или место':'Найти предмет'}" oninput="W.search(this.value)">
  <div class="wopts">${n===13?sel('kind','Кто',{'':'Все виды',fish:'Рыбы',bug:'Насекомые',shore:'Берег'})+sel('h','Где',{'':'Все места',...spots})+sel('r','Регион',{'':'Любой регион',...region})+sel('order','Показать',{'':'По условиям',price:'Сначала дорогие',star:'Звёздные',sure:'Без уточнений'}):sel('cat','Категория',{'':'Все категории',...Object.fromEntries(cats.map(x=>[x,x]))})+sel('src','Получение',{'':'Все способы',...src})}</div>${n===13?'<label class="wcheck"><input type="checkbox" onchange="W.set(&quot;local&quot;,this.checked)"> Без островков</label></details>':''}

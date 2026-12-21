@@ -216,7 +216,7 @@ function shelfDrag(){
 }
 function panel(){
  $('name3').textContent=a.name
- $('modes3').innerHTML=tools.map((s,i)=>B(s,'mode('+i+')',tool===i)).join('')
+ $('modes3').innerHTML=(a.pins?.length||tool===6?tools:tools.slice(0,6)).map((s,i)=>B(s,'mode('+i+')',tool===i)).join('')
  let s=''
  if(show3)s='Проведи пальцем для поворота · двумя для масштаба'
  else if(sel)s=`<div class="mrow"><b>${esc(F[sel.k][0])} · ${sel.w}×${sel.h}</b>${B('↻','edit(0)')+B('Копия','edit(1)')+B('Удалить','edit(2)')+B('✓','mode(0)')}</div>`

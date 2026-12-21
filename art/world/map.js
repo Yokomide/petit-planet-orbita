@@ -186,6 +186,21 @@ function start(){
  cv=$('ground3');g=cv.getContext('2d');w=h=0
  ro=new ResizeObserver(()=>{let first=!w;w=cv.clientWidth;h=cv.clientHeight;cv.width=w*2;cv.height=h*2;g.scale(2,2);if(first){fit();if(a.garden){panX=65.5;panY=88;z=w/23}else if(tool){z=18;panX=68}}request()});ro.observe(cv)
  $('mini3').onclick=e=>{panX=e.offsetX*169/e.target.clientWidth;panY=e.offsetY*140/e.target.clientHeight;z=Math.max(z,9);request()}
+ // On touch, replacing the dragged shelf suppresses Chrome's next synthesized click.
+ let root=$('atlas'),pressed,handled
+ root.addEventListener('pointerdown',e=>{
+  pressed=null
+  let b=e.target.closest('button[onclick]')
+  if(b&&b.getAttribute('onclick').startsWith('Atlas.history')&&e.pointerType==='touch')pressed={b,x:e.clientX,y:e.clientY,id:e.pointerId}
+ },true)
+ root.addEventListener('pointerup',e=>{
+  if(!pressed||e.pointerId!==pressed.id)return
+  let {b,x,y}=pressed;pressed=null
+  if(Math.hypot(x-e.clientX,y-e.clientY)>9||!b.isConnected)return
+  handled=performance.now()
+  b.click()
+ },true)
+ root.addEventListener('click',e=>{if(e.target.getAttribute('onclick')?.startsWith('Atlas.history')&&e.isTrusted&&e.detail&&performance.now()-handled<450){e.stopImmediatePropagation();e.preventDefault()}},true)
  gestures();panel();saveMap()
 }
 function exit(){ro?.disconnect();three?.dispose();three=null;kit=queue=null;uid++;page(15)}
